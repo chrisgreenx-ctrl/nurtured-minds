@@ -4,6 +4,7 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import ScrollToTop from "./components/ScrollToTop";
+import OAuthRedirectHandler from "./components/OAuthRedirectHandler";
 import { ThemeProvider } from "./contexts/ThemeContext";
 
 // Public pages
@@ -61,6 +62,7 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <ScrollToTop />
+          <OAuthRedirectHandler />
           <Router />
         </TooltipProvider>
       </ThemeProvider>

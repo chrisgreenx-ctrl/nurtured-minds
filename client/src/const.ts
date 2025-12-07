@@ -5,14 +5,13 @@ export { COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
 export const getLoginUrl = (returnTo?: string) => {
   const oauthPortalUrl = import.meta.env.VITE_OAUTH_PORTAL_URL;
   const appId = import.meta.env.VITE_APP_ID;
-  
-  // Build redirect URI with optional returnTo parameter
-  const callbackUrl = new URL(`${window.location.origin}/api/oauth/callback`);
-  if (returnTo) {
-    callbackUrl.searchParams.set("returnTo", returnTo);
-  }
-  const redirectUri = callbackUrl.toString();
+  const redirectUri = `${window.location.origin}/api/oauth/callback`;
   const state = btoa(redirectUri);
+
+  // Store returnTo in sessionStorage so we can redirect after OAuth callback
+  if (returnTo) {
+    sessionStorage.setItem("oauth_return_to", returnTo);
+  }
 
   const url = new URL(`${oauthPortalUrl}/app-auth`);
   url.searchParams.set("appId", appId);

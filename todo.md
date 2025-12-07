@@ -111,3 +111,5 @@
 - [x] Add Instagram link: https://www.instagram.com/cherigconsulting2022
 - [x] Add Facebook link: https://www.facebook.com/cheri.gaylord
 - [x] Fix admin login redirect to go directly to admin console
+
+- [x] Fix OAuth callback error - using sessionStorage for returnTo redirect
