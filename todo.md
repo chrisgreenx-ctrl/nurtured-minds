@@ -99,3 +99,8 @@
 - [x] Create Terms of Service page
 - [x] Create Accessibility page
 - [x] Update footer with links to legal pages
+
+
+## Bug Fixes
+- [x] Fix mobile navigation scroll issue (pages start at bottom instead of top)
+- [x] Verify Privacy Policy page is properly linked from footer (already linked correctly)
