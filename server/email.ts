@@ -19,7 +19,7 @@ export async function sendContactNotification(
 ): Promise<boolean> {
   try {
     const { data, error } = await resend.emails.send({
-      from: 'Nurtured Minds <onboarding@resend.dev>',
+      from: 'Nurtured Minds <noreply@nurturedminds.net>',
       to: ['cheri@nurturedminds.net'],
       subject: `New Contact Form Submission from ${payload.firstName} ${payload.lastName}`,
       html: `

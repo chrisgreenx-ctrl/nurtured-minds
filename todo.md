@@ -60,3 +60,8 @@
 - [x] Set up email service to send notifications directly to cheri@nurturedminds.net
 - [x] Update contact form to send email notifications to cheri@nurturedminds.net
 - [x] Test email delivery (API key validated)
+
+
+## Email Delivery Fix
+- [x] Debug why emails are not delivering to cheri@nurturedminds.net (was using resend.dev instead of verified domain)
+- [x] Fix email delivery configuration (now using noreply@nurturedminds.net)
