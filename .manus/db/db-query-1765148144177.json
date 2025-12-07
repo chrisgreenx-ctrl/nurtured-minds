@@ -1,0 +1,28 @@
+{
+  "query": "SELECT id, slug, title, imageUrl FROM blog_posts;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 21qMemuuVKWZNFa.cfe2f364c245 --database USe6ZmSjPZDUx7tb2WHHwK --execute SELECT id, slug, title, imageUrl FROM blog_posts;",
+  "rows": [
+    {
+      "id": "1",
+      "slug": "executive-function-skills-college-success",
+      "title": "5 Key Executive Function Skills for College Success",
+      "imageUrl": "/images/Gemini_Generated_Image_rqp7iarqp7iarqp7.png"
+    },
+    {
+      "id": "2",
+      "slug": "finding-supportive-college-learning-disabilities",
+      "title": "How to Find a Truly Supportive College for Students with LD",
+      "imageUrl": "/images/Gemini_Generated_Image_rqp7iarqp7iarqp7.png"
+    },
+    {
+      "id": "3",
+      "slug": "self-advocacy-guide-neurodiverse-teens",
+      "title": "The Power of Self-Advocacy: A Guide for Neurodiverse Teens",
+      "imageUrl": "/images/Gemini_Generated_Image_rqp7iarqp7iarqp7.png"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tslug\ttitle\timageUrl\n1\texecutive-function-skills-college-success\t5 Key Executive Function Skills for College Success\t/images/Gemini_Generated_Image_rqp7iarqp7iarqp7.png\n2\tfinding-supportive-college-learning-disabilities\tHow to Find a Truly Supportive College for Students with LD\t/images/Gemini_Generated_Image_rqp7iarqp7iarqp7.png\n3\tself-advocacy-guide-neurodiverse-teens\tThe Power of Self-Advocacy: A Guide for Neurodiverse Teens\t/images/Gemini_Generated_Image_rqp7iarqp7iarqp7.png\n",
+  "stderr": "",
+  "execution_time_ms": 74
+}

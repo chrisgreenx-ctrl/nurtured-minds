@@ -86,3 +86,9 @@
 - [x] Find and add image for "5 Key Executive Function Skills for College Success" blog post
 - [x] Find and add image for "How to Find a Truly Supportive College for Students with LD" blog post
 - [x] Find and add image for "The Power of Self-Advocacy: A Guide for Neurodiverse Teens" blog post
+
+
+## New Blog Images
+- [x] Find better image for "5 Key Executive Function Skills for College Success"
+- [x] Find better image for "How to Find a Truly Supportive College for Students with LD"
+- [x] Find better image for "The Power of Self-Advocacy: A Guide for Neurodiverse Teens"
