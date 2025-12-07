@@ -5,6 +5,7 @@ import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { notifyOwner } from "./_core/notification";
+import { sendContactNotification } from "./email";
 import {
   createContactSubmission,
   getContactSubmissions,
@@ -90,24 +91,18 @@ export const appRouter = router({
           throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Failed to save contact submission' });
         }
 
-        // Send notification to owner
+        // Send email notification to Cheri
         try {
-          await notifyOwner({
-            title: `New Contact Form Submission from ${input.firstName} ${input.lastName}`,
-            content: `
-**New Contact Form Submission**
-
-**Name:** ${input.firstName} ${input.lastName}
-**Email:** ${input.email}
-**Phone:** ${input.phone || 'Not provided'}
-**Grade Level:** ${input.gradeLevel || 'Not provided'}
-
-**Message:**
-${input.message}
-            `.trim(),
+          await sendContactNotification({
+            firstName: input.firstName,
+            lastName: input.lastName,
+            email: input.email,
+            phone: input.phone,
+            gradeLevel: input.gradeLevel,
+            message: input.message,
           });
         } catch (error) {
-          console.error("Failed to send notification:", error);
+          console.error("Failed to send email notification:", error);
           // Don't fail the submission if notification fails
         }
 
