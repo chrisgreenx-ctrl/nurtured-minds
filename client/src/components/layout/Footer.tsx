@@ -185,6 +185,16 @@ export default function Footer() {
             </a>
           </div>
         </div>
+        
+        {/* Admin Link */}
+        <div className="mt-6 text-center">
+          <Link
+            href="/admin"
+            className="text-xs text-muted-foreground/50 hover:text-muted-foreground"
+          >
+            Admin
+          </Link>
+        </div>
       </div>
     </footer>
   );

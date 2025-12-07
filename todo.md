@@ -104,3 +104,5 @@
 ## Bug Fixes
 - [x] Fix mobile navigation scroll issue (pages start at bottom instead of top)
 - [x] Verify Privacy Policy page is properly linked from footer (already linked correctly)
+
+- [x] Add admin console link to bottom of footer
