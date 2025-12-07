@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE blog_posts SET imageUrl = '/images/blog-self-advocacy.jpg' WHERE slug = 'the-power-of-self-advocacy-a-guide-for-neurodiverse-teens';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 21qMemuuVKWZNFa.cfe2f364c245 --database USe6ZmSjPZDUx7tb2WHHwK --execute UPDATE blog_posts SET imageUrl = '/images/blog-self-advocacy.jpg' WHERE slug = 'the-power-of-self-advocacy-a-guide-for-neurodiverse-teens';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 49
+}

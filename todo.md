@@ -79,3 +79,10 @@
 - [x] Write blog content for landing page entries
 - [x] Update BlogTeaserSection to link to real posts
 - [x] Add blog management to admin dashboard
+
+
+## Admin Access & Blog Images
+- [x] Grant admin role to Cheri (cheri@nurturedminds.net)
+- [x] Find and add image for "5 Key Executive Function Skills for College Success" blog post
+- [x] Find and add image for "How to Find a Truly Supportive College for Students with LD" blog post
+- [x] Find and add image for "The Power of Self-Advocacy: A Guide for Neurodiverse Teens" blog post
