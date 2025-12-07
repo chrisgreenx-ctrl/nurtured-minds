@@ -139,7 +139,7 @@ export default function Accessibility() {
                       cheri@nurturedminds.net
                     </a>
                   </li>
-                  <li>Phone: (949) 555-0123</li>
+                  <li>Phone: (949) 463-1886</li>
                 </ul>
                 <p>
                   We try to respond to accessibility feedback within 2 business
