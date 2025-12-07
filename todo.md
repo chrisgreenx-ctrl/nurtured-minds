@@ -1,0 +1,50 @@
+# Nurtured Minds Full-Stack Migration TODO
+
+## Database Schema
+- [x] Create contact_submissions table
+- [x] Create testimonials table
+- [x] Create services table
+- [x] Push database migrations
+
+## Server-Side (tRPC Procedures)
+- [x] Contact form submission procedure with Zod validation
+- [x] Owner notification on new contact submission
+- [x] Testimonials CRUD procedures
+- [x] Services CRUD procedures
+- [x] Admin-only procedures for content management
+
+## Frontend Pages
+- [x] Home page with all sections (Hero, Who We Help, Our Approach, Services Overview, Testimonials, Blog Teaser, Final CTA)
+- [x] About page
+- [x] Services page
+- [x] Testimonials page
+- [x] Contact page with form
+- [x] Privacy Policy page
+
+## Components
+- [x] Navigation header (responsive)
+- [x] Footer
+- [x] Hero section
+- [x] Who We Help section
+- [x] Our Approach section
+- [x] Services Overview section
+- [x] Testimonial Snippet section
+- [x] Blog Teaser section
+- [x] Final CTA section
+- [x] Contact form with validation
+- [x] Service cards
+- [x] Testimonial cards
+
+## Admin Dashboard
+- [x] Admin layout with sidebar
+- [x] Contact submissions list view
+- [x] Testimonials management (CRUD)
+- [x] Services management (CRUD)
+
+## Testing & Polish
+- [x] Test contact form submission (unit tests)
+- [x] Test email notifications (unit tests)
+- [x] Test testimonials CRUD (unit tests)
+- [x] Test services CRUD (unit tests)
+- [x] Verify responsive design
+- [x] Error handling and loading states

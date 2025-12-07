@@ -1,11 +1,15 @@
-import { eq } from "drizzle-orm";
+import { eq, desc, asc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { 
+  InsertUser, users, 
+  InsertContactSubmission, contactSubmissions, ContactSubmission,
+  InsertTestimonial, testimonials, Testimonial,
+  InsertService, services, Service
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
-// Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
@@ -17,6 +21,8 @@ export async function getDb() {
   }
   return _db;
 }
+
+// ============ USER QUERIES ============
 
 export async function upsertUser(user: InsertUser): Promise<void> {
   if (!user.openId) {
@@ -89,4 +95,182 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// ============ CONTACT SUBMISSIONS QUERIES ============
+
+export async function createContactSubmission(data: InsertContactSubmission): Promise<ContactSubmission | null> {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot create contact submission: database not available");
+    return null;
+  }
+
+  try {
+    await db.insert(contactSubmissions).values(data);
+    const result = await db.select().from(contactSubmissions).orderBy(desc(contactSubmissions.id)).limit(1);
+    return result[0] || null;
+  } catch (error) {
+    console.error("[Database] Failed to create contact submission:", error);
+    throw error;
+  }
+}
+
+export async function getContactSubmissions(limit = 100): Promise<ContactSubmission[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db.select().from(contactSubmissions).orderBy(desc(contactSubmissions.createdAt)).limit(limit);
+}
+
+export async function getContactSubmissionById(id: number): Promise<ContactSubmission | null> {
+  const db = await getDb();
+  if (!db) return null;
+
+  const result = await db.select().from(contactSubmissions).where(eq(contactSubmissions.id, id)).limit(1);
+  return result[0] || null;
+}
+
+export async function updateContactSubmissionStatus(id: number, status: ContactSubmission['status']): Promise<boolean> {
+  const db = await getDb();
+  if (!db) return false;
+
+  try {
+    await db.update(contactSubmissions).set({ status }).where(eq(contactSubmissions.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to update contact submission status:", error);
+    return false;
+  }
+}
+
+export async function deleteContactSubmission(id: number): Promise<boolean> {
+  const db = await getDb();
+  if (!db) return false;
+
+  try {
+    await db.delete(contactSubmissions).where(eq(contactSubmissions.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to delete contact submission:", error);
+    return false;
+  }
+}
+
+// ============ TESTIMONIALS QUERIES ============
+
+export async function createTestimonial(data: InsertTestimonial): Promise<Testimonial | null> {
+  const db = await getDb();
+  if (!db) return null;
+
+  try {
+    await db.insert(testimonials).values(data);
+    const result = await db.select().from(testimonials).orderBy(desc(testimonials.id)).limit(1);
+    return result[0] || null;
+  } catch (error) {
+    console.error("[Database] Failed to create testimonial:", error);
+    throw error;
+  }
+}
+
+export async function getTestimonials(activeOnly = false): Promise<Testimonial[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  if (activeOnly) {
+    return db.select().from(testimonials).where(eq(testimonials.isActive, true)).orderBy(asc(testimonials.displayOrder));
+  }
+  return db.select().from(testimonials).orderBy(asc(testimonials.displayOrder));
+}
+
+export async function getTestimonialById(id: number): Promise<Testimonial | null> {
+  const db = await getDb();
+  if (!db) return null;
+
+  const result = await db.select().from(testimonials).where(eq(testimonials.id, id)).limit(1);
+  return result[0] || null;
+}
+
+export async function updateTestimonial(id: number, data: Partial<InsertTestimonial>): Promise<boolean> {
+  const db = await getDb();
+  if (!db) return false;
+
+  try {
+    await db.update(testimonials).set(data).where(eq(testimonials.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to update testimonial:", error);
+    return false;
+  }
+}
+
+export async function deleteTestimonial(id: number): Promise<boolean> {
+  const db = await getDb();
+  if (!db) return false;
+
+  try {
+    await db.delete(testimonials).where(eq(testimonials.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to delete testimonial:", error);
+    return false;
+  }
+}
+
+// ============ SERVICES QUERIES ============
+
+export async function createService(data: InsertService): Promise<Service | null> {
+  const db = await getDb();
+  if (!db) return null;
+
+  try {
+    await db.insert(services).values(data);
+    const result = await db.select().from(services).orderBy(desc(services.id)).limit(1);
+    return result[0] || null;
+  } catch (error) {
+    console.error("[Database] Failed to create service:", error);
+    throw error;
+  }
+}
+
+export async function getServices(activeOnly = false): Promise<Service[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  if (activeOnly) {
+    return db.select().from(services).where(eq(services.isActive, true)).orderBy(asc(services.displayOrder));
+  }
+  return db.select().from(services).orderBy(asc(services.displayOrder));
+}
+
+export async function getServiceById(id: number): Promise<Service | null> {
+  const db = await getDb();
+  if (!db) return null;
+
+  const result = await db.select().from(services).where(eq(services.id, id)).limit(1);
+  return result[0] || null;
+}
+
+export async function updateService(id: number, data: Partial<InsertService>): Promise<boolean> {
+  const db = await getDb();
+  if (!db) return false;
+
+  try {
+    await db.update(services).set(data).where(eq(services.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to update service:", error);
+    return false;
+  }
+}
+
+export async function deleteService(id: number): Promise<boolean> {
+  const db = await getDb();
+  if (!db) return false;
+
+  try {
+    await db.delete(services).where(eq(services.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to delete service:", error);
+    return false;
+  }
+}
