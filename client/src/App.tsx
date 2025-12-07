@@ -18,6 +18,7 @@ import TermsOfService from "./pages/TermsOfService";
 import Accessibility from "./pages/Accessibility";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import ContactConfirmation from "./pages/ContactConfirmation";
 
 // Admin pages
 import AdminDashboard from "./pages/admin/Dashboard";
@@ -35,6 +36,7 @@ function Router() {
       <Route path="/services" component={Services} />
       <Route path="/testimonials" component={Testimonials} />
       <Route path="/contact" component={Contact} />
+      <Route path="/contact/confirmation" component={ContactConfirmation} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms-of-service" component={TermsOfService} />
       <Route path="/accessibility" component={Accessibility} />

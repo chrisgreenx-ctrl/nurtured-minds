@@ -113,3 +113,6 @@
 - [x] Fix admin login redirect to go directly to admin console
 
 - [x] Fix OAuth callback error - using sessionStorage for returnTo redirect
+
+- [x] Create contact form confirmation page for Google Ads conversion tracking
+- [x] Redirect to confirmation page after successful form submission

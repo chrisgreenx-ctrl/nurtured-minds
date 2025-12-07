@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -30,6 +30,7 @@ const formSchema = z.object({
 export type ContactFormValues = z.infer<typeof formSchema>;
 
 export function ContactForm() {
+  const [, setLocation] = useLocation();
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -44,10 +45,9 @@ export function ContactForm() {
 
   const submitMutation = trpc.contact.submit.useMutation({
     onSuccess: () => {
-      toast.success("Message Sent!", {
-        description: "Thank you for reaching out. We'll be in touch soon.",
-      });
       form.reset();
+      // Redirect to confirmation page for Google Ads conversion tracking
+      setLocation("/contact/confirmation");
     },
     onError: (error) => {
       toast.error("Error", {
