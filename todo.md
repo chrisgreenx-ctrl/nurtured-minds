@@ -92,3 +92,10 @@
 - [x] Find better image for "5 Key Executive Function Skills for College Success"
 - [x] Find better image for "How to Find a Truly Supportive College for Students with LD"
 - [x] Find better image for "The Power of Self-Advocacy: A Guide for Neurodiverse Teens"
+
+
+## Legal Pages
+- [x] Create Privacy Policy page (already existed)
+- [x] Create Terms of Service page
+- [x] Create Accessibility page
+- [x] Update footer with links to legal pages

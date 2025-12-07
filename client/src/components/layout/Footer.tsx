@@ -80,22 +80,20 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <span
-                  className="hover:text-foreground cursor-pointer"
-                  onClick={() => toast.info("Terms of Service coming soon")}
+                <Link
+                  href="/terms-of-service"
+                  className="hover:text-foreground hover:underline"
                 >
                   Terms of Service
-                </span>
+                </Link>
               </li>
               <li>
-                <span
-                  className="hover:text-foreground cursor-pointer"
-                  onClick={() =>
-                    toast.info("Accessibility Statement coming soon")
-                  }
+                <Link
+                  href="/accessibility"
+                  className="hover:text-foreground hover:underline"
                 >
                   Accessibility Statement
-                </span>
+                </Link>
               </li>
             </ul>
           </div>
