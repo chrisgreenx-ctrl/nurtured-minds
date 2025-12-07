@@ -78,7 +78,7 @@ export default function AdminDashboard() {
           </div>
           <Button
             onClick={() => {
-              window.location.href = getLoginUrl();
+              window.location.href = getLoginUrl("/admin");
             }}
             size="lg"
             className="w-full shadow-lg hover:shadow-xl transition-all"

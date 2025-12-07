@@ -44,7 +44,20 @@ export function registerOAuthRoutes(app: Express) {
       const cookieOptions = getSessionCookieOptions(req);
       res.cookie(COOKIE_NAME, sessionToken, { ...cookieOptions, maxAge: ONE_YEAR_MS });
 
-      res.redirect(302, "/");
+      // Decode the state to get the original redirect URI and extract the return path
+      let redirectPath = "/";
+      try {
+        const decodedState = atob(state);
+        // Check if there's a returnTo parameter in the URL that initiated login
+        const url = new URL(decodedState);
+        const returnTo = url.searchParams.get("returnTo");
+        if (returnTo) {
+          redirectPath = returnTo;
+        }
+      } catch {
+        // If decoding fails, just redirect to home
+      }
+      res.redirect(302, redirectPath);
     } catch (error) {
       console.error("[OAuth] Callback failed", error);
       res.status(500).json({ error: "OAuth callback failed" });

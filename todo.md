@@ -106,3 +106,8 @@
 - [x] Verify Privacy Policy page is properly linked from footer (already linked correctly)
 
 - [x] Add admin console link to bottom of footer
+
+- [x] Add LinkedIn link: https://www.linkedin.com/in/cherigaylord
+- [x] Add Instagram link: https://www.instagram.com/cherigconsulting2022
+- [x] Add Facebook link: https://www.facebook.com/cheri.gaylord
+- [x] Fix admin login redirect to go directly to admin console

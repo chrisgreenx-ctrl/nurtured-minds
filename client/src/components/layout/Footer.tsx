@@ -151,35 +151,29 @@ export default function Footer() {
           </p>
           <div className="flex space-x-4">
             <a
-              href="#"
+              href="https://www.linkedin.com/in/cherigaylord"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Nurtured Minds on LinkedIn"
               className="text-muted-foreground hover:text-foreground"
-              onClick={(e) => {
-                e.preventDefault();
-                toast.info("LinkedIn link coming soon");
-              }}
             >
               <Linkedin size={20} />
             </a>
             <a
-              href="#"
+              href="https://www.facebook.com/cheri.gaylord"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Nurtured Minds on Facebook"
               className="text-muted-foreground hover:text-foreground"
-              onClick={(e) => {
-                e.preventDefault();
-                toast.info("Facebook link coming soon");
-              }}
             >
               <Facebook size={20} />
             </a>
             <a
-              href="#"
+              href="https://www.instagram.com/cherigconsulting2022"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Nurtured Minds on Instagram"
               className="text-muted-foreground hover:text-foreground"
-              onClick={(e) => {
-                e.preventDefault();
-                toast.info("Instagram link coming soon");
-              }}
             >
               <Instagram size={20} />
             </a>
