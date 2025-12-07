@@ -1,0 +1,22 @@
+{
+  "query": "SELECT id, email, name, role FROM users ORDER BY id;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 21qMemuuVKWZNFa.cfe2f364c245 --database USe6ZmSjPZDUx7tb2WHHwK --execute SELECT id, email, name, role FROM users ORDER BY id;",
+  "rows": [
+    {
+      "id": "1",
+      "email": "chrisgreenx@gmail.com",
+      "name": "Chris Gaylord",
+      "role": "admin"
+    },
+    {
+      "id": "30025",
+      "email": "cheri@nurturedminds.net",
+      "name": "Cheri Gaylord",
+      "role": "admin"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\temail\tname\trole\n1\tchrisgreenx@gmail.com\tChris Gaylord\tadmin\n30025\tcheri@nurturedminds.net\tCheri Gaylord\tadmin\n",
+  "stderr": "",
+  "execution_time_ms": 49
+}

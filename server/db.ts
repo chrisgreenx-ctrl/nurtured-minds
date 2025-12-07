@@ -4,7 +4,8 @@ import {
   InsertUser, users, 
   InsertContactSubmission, contactSubmissions, ContactSubmission,
   InsertTestimonial, testimonials, Testimonial,
-  InsertService, services, Service
+  InsertService, services, Service,
+  InsertBlogPost, blogPosts, BlogPost
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -271,6 +272,74 @@ export async function deleteService(id: number): Promise<boolean> {
     return true;
   } catch (error) {
     console.error("[Database] Failed to delete service:", error);
+    return false;
+  }
+}
+
+// ============ BLOG POSTS QUERIES ============
+
+export async function createBlogPost(data: InsertBlogPost): Promise<BlogPost | null> {
+  const db = await getDb();
+  if (!db) return null;
+
+  try {
+    await db.insert(blogPosts).values(data);
+    const result = await db.select().from(blogPosts).orderBy(desc(blogPosts.id)).limit(1);
+    return result[0] || null;
+  } catch (error) {
+    console.error("[Database] Failed to create blog post:", error);
+    throw error;
+  }
+}
+
+export async function getBlogPosts(publishedOnly = false, limit = 100): Promise<BlogPost[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  if (publishedOnly) {
+    return db.select().from(blogPosts).where(eq(blogPosts.isPublished, true)).orderBy(desc(blogPosts.publishedAt)).limit(limit);
+  }
+  return db.select().from(blogPosts).orderBy(desc(blogPosts.createdAt)).limit(limit);
+}
+
+export async function getBlogPostById(id: number): Promise<BlogPost | null> {
+  const db = await getDb();
+  if (!db) return null;
+
+  const result = await db.select().from(blogPosts).where(eq(blogPosts.id, id)).limit(1);
+  return result[0] || null;
+}
+
+export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
+  const db = await getDb();
+  if (!db) return null;
+
+  const result = await db.select().from(blogPosts).where(eq(blogPosts.slug, slug)).limit(1);
+  return result[0] || null;
+}
+
+export async function updateBlogPost(id: number, data: Partial<InsertBlogPost>): Promise<boolean> {
+  const db = await getDb();
+  if (!db) return false;
+
+  try {
+    await db.update(blogPosts).set(data).where(eq(blogPosts.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to update blog post:", error);
+    return false;
+  }
+}
+
+export async function deleteBlogPost(id: number): Promise<boolean> {
+  const db = await getDb();
+  if (!db) return false;
+
+  try {
+    await db.delete(blogPosts).where(eq(blogPosts.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to delete blog post:", error);
     return false;
   }
 }

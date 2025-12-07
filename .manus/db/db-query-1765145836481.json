@@ -1,0 +1,32 @@
+{
+  "query": "SELECT * FROM users;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 21qMemuuVKWZNFa.cfe2f364c245 --database USe6ZmSjPZDUx7tb2WHHwK --execute SELECT * FROM users;",
+  "rows": [
+    {
+      "id": "1",
+      "openId": "XyGNibrn6u7tJwQbYGKHBJ",
+      "name": "Chris Gaylord",
+      "email": "chrisgreenx@gmail.com",
+      "loginMethod": "google",
+      "role": "admin",
+      "createdAt": "2025-12-07 21:37:58",
+      "updatedAt": "2025-12-07 22:07:42",
+      "lastSignedIn": "2025-12-07 22:07:42"
+    },
+    {
+      "id": "30025",
+      "openId": "RFWe8UxRMoD6774rm2bHBz",
+      "name": "Cheri Gaylord",
+      "email": "cheri@nurturedminds.net",
+      "loginMethod": "google",
+      "role": "user",
+      "createdAt": "2025-12-07 21:48:00",
+      "updatedAt": "2025-12-07 22:15:59",
+      "lastSignedIn": "2025-12-07 22:15:59"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\topenId\tname\temail\tloginMethod\trole\tcreatedAt\tupdatedAt\tlastSignedIn\n1\tXyGNibrn6u7tJwQbYGKHBJ\tChris Gaylord\tchrisgreenx@gmail.com\tgoogle\tadmin\t2025-12-07 21:37:58\t2025-12-07 22:07:42\t2025-12-07 22:07:42\n30025\tRFWe8UxRMoD6774rm2bHBz\tCheri Gaylord\tcheri@nurturedminds.net\tgoogle\tuser\t2025-12-07 21:48:00\t2025-12-07 22:15:59\t2025-12-07 22:15:59\n",
+  "stderr": "",
+  "execution_time_ms": 58
+}

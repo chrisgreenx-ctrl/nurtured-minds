@@ -65,3 +65,17 @@
 ## Email Delivery Fix
 - [x] Debug why emails are not delivering to cheri@nurturedminds.net (was using resend.dev instead of verified domain)
 - [x] Fix email delivery configuration (now using noreply@nurturedminds.net)
+
+
+## Admin Access for Cheri
+- [ ] Grant admin role to cheri@nurturedminds.net
+
+
+## Blog Functionality
+- [x] Create blog posts database table
+- [x] Add blog tRPC procedures (list, get by slug, create, update, delete)
+- [x] Create blog listing page
+- [x] Create individual blog post page
+- [x] Write blog content for landing page entries
+- [x] Update BlogTeaserSection to link to real posts
+- [x] Add blog management to admin dashboard

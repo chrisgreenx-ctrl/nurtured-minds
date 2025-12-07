@@ -12,12 +12,15 @@ import Services from "./pages/Services";
 import Testimonials from "./pages/Testimonials";
 import Contact from "./pages/Contact";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 
 // Admin pages
 import AdminDashboard from "./pages/admin/Dashboard";
 import AdminContacts from "./pages/admin/Contacts";
 import AdminTestimonials from "./pages/admin/Testimonials";
 import AdminServices from "./pages/admin/Services";
+import AdminBlog from "./pages/admin/Blog";
 
 function Router() {
   return (
@@ -29,12 +32,15 @@ function Router() {
       <Route path="/testimonials" component={Testimonials} />
       <Route path="/contact" component={Contact} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
+      <Route path="/blog" component={Blog} />
+      <Route path="/blog/:slug" component={BlogPost} />
       
       {/* Admin routes */}
       <Route path="/admin" component={AdminDashboard} />
       <Route path="/admin/contacts" component={AdminContacts} />
       <Route path="/admin/testimonials" component={AdminTestimonials} />
       <Route path="/admin/services" component={AdminServices} />
+      <Route path="/admin/blog" component={AdminBlog} />
       
       {/* 404 fallback */}
       <Route path="/404" component={NotFound} />

@@ -22,6 +22,12 @@ import {
   getServiceById,
   updateService,
   deleteService,
+  createBlogPost,
+  getBlogPosts,
+  getBlogPostById,
+  getBlogPostBySlug,
+  updateBlogPost,
+  deleteBlogPost,
 } from "./db";
 
 // Zod schemas for validation
@@ -50,6 +56,18 @@ const serviceSchema = z.object({
   iconName: z.string().optional(),
   isActive: z.boolean().optional(),
   displayOrder: z.number().optional(),
+});
+
+const blogPostSchema = z.object({
+  slug: z.string().min(1, "Slug is required").regex(/^[a-z0-9-]+$/, "Slug must be lowercase with hyphens only"),
+  title: z.string().min(1, "Title is required"),
+  excerpt: z.string().min(10, "Excerpt must be at least 10 characters"),
+  content: z.string().min(50, "Content must be at least 50 characters"),
+  imageUrl: z.string().optional(),
+  category: z.string().optional(),
+  author: z.string().optional(),
+  isPublished: z.boolean().optional(),
+  publishedAt: z.date().optional(),
 });
 
 // Admin procedure middleware
@@ -280,6 +298,97 @@ export const appRouter = router({
         const success = await deleteService(input.id);
         if (!success) {
           throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Failed to delete service' });
+        }
+        return { success: true };
+      }),
+  }),
+
+  // Blog posts procedures
+  blog: router({
+    // Public: Get published blog posts
+    list: publicProcedure
+      .input(z.object({ limit: z.number().optional() }).optional())
+      .query(async ({ input }) => {
+        return getBlogPosts(true, input?.limit || 100);
+      }),
+
+    // Public: Get single blog post by slug
+    getBySlug: publicProcedure
+      .input(z.object({ slug: z.string() }))
+      .query(async ({ input }) => {
+        const post = await getBlogPostBySlug(input.slug);
+        if (!post || !post.isPublished) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Blog post not found' });
+        }
+        return post;
+      }),
+
+    // Admin: Get all blog posts
+    listAll: adminProcedure.query(async () => {
+      return getBlogPosts(false);
+    }),
+
+    // Admin: Get single blog post by ID
+    getById: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ input }) => {
+        const post = await getBlogPostById(input.id);
+        if (!post) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Blog post not found' });
+        }
+        return post;
+      }),
+
+    // Admin: Create blog post
+    create: adminProcedure
+      .input(blogPostSchema)
+      .mutation(async ({ input }) => {
+        const post = await createBlogPost({
+          slug: input.slug,
+          title: input.title,
+          excerpt: input.excerpt,
+          content: input.content,
+          imageUrl: input.imageUrl || null,
+          category: input.category || null,
+          author: input.author || 'Cheri Gaylord',
+          isPublished: input.isPublished ?? false,
+          publishedAt: input.isPublished ? new Date() : null,
+        });
+        if (!post) {
+          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Failed to create blog post' });
+        }
+        return post;
+      }),
+
+    // Admin: Update blog post
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        data: blogPostSchema.partial(),
+      }))
+      .mutation(async ({ input }) => {
+        const updateData: Record<string, unknown> = { ...input.data };
+        // If publishing for the first time, set publishedAt
+        if (input.data.isPublished) {
+          const existing = await getBlogPostById(input.id);
+          if (existing && !existing.publishedAt) {
+            updateData.publishedAt = new Date();
+          }
+        }
+        const success = await updateBlogPost(input.id, updateData);
+        if (!success) {
+          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Failed to update blog post' });
+        }
+        return { success: true };
+      }),
+
+    // Admin: Delete blog post
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const success = await deleteBlogPost(input.id);
+        if (!success) {
+          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Failed to delete blog post' });
         }
         return { success: true };
       }),
