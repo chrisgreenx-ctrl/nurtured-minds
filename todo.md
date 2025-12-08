@@ -116,3 +116,5 @@
 
 - [x] Create contact form confirmation page for Google Ads conversion tracking
 - [x] Redirect to confirmation page after successful form submission
+
+- [ ] Push current website files to GitHub repository
