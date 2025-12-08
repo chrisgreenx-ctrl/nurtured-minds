@@ -117,4 +117,6 @@
 - [x] Create contact form confirmation page for Google Ads conversion tracking
 - [x] Redirect to confirmation page after successful form submission
 
-- [ ] Push current website files to GitHub repository
+- [x] Push current website files to GitHub repository
+
+- [x] Add Google Ads tag (gtag.js) to HTML template
