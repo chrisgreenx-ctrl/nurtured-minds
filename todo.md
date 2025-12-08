@@ -120,3 +120,5 @@
 - [x] Push current website files to GitHub repository
 
 - [x] Add Google Ads tag (gtag.js) to HTML template
+
+- [x] Fix nested anchor tag error on homepage (Header NavigationMenuLink)
